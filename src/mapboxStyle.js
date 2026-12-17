@@ -73,7 +73,8 @@ export const mapboxStyle = {
   sources: {
     campus: {
       data: "campus.json",
-      type: "geojson"
+      type: "geojson",
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }
   },
   layers

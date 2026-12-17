@@ -1,5 +1,7 @@
-import { fetchRawGeoJSON } from './fetchRawGeoJSON';
-import { optimizeGeoJSON } from './optimizeGeoJSON';
+const os = require('os');
+const path = require('path');
+const { fetchRawGeoJSON } = require('./fetchRawGeoJSON');
+const { optimizeGeoJSON } = require('./optimizeGeoJSON');
 
 // Geographic bounding box for which to scrape data.
 // To discover this, use OpenStreetMap to navigate to the area,
@@ -9,9 +11,12 @@ import { optimizeGeoJSON } from './optimizeGeoJSON';
 // This bounding box will appear at the end of that URL.
 const geoBoundingBox = '-71.1123,42.3526,-71.0786,42.3672';
 
-const publicDir = __dirname + '/../public';
-const rawGeoFilePath = publicDir + '/rawGeo.json';
-const optimizedGeoFilePath = publicDir + '/geo.json';
+// The raw download is large, so keep it out of public/,
+// which is published with the site.
+const rawGeoFilePath = path.join(os.tmpdir(), 'map-app-rawGeo.json');
+
+// src/mapboxStyle.js loads this file.
+const optimizedGeoFilePath = path.join(__dirname, '..', 'public', 'campus.json');
 
 async function main() {
   console.log('Fetching data from OSM...');
@@ -31,4 +36,7 @@ async function main() {
   console.log('Done!');
 }
 
-main();
+main().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

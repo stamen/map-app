@@ -1,6 +1,7 @@
 {
   "name": "map-app",
   "version": "0.1.0",
+  "homepage": ".",
   "dependencies": {
     "mapbox-gl": "^0.51.0",
     "react": "^16.5.2",
@@ -9,9 +10,9 @@
     "react-scripts": "2.1.1"
   },
   "scripts": {
-    "scrapeOSMData": "node -r esm ./scrapeOSMData/index.js",
+    "scrapeOSMData": "node ./scrapeOSMData/index.js",
     "start": "react-scripts start",
-    "build": "react-scripts build && npm run scrapeOSMData",
+    "build": "npm run scrapeOSMData && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

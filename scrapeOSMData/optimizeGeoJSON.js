@@ -1,6 +1,6 @@
 // This script reduces the size of the GEOJSON data
 // scraped from OpenStreetMap by eliminating unused data.
-import fs from 'fs';
+const fs = require('fs');
 
 // These are the properties used in the Mapbox style.
 const usefulProperties = [
@@ -19,7 +19,7 @@ const whitelist = properties =>
     return accumulator;
   }, {});
 
-export const optimizeGeoJSON = options => 
+exports.optimizeGeoJSON = options =>
   new Promise((resolve, reject) => {
     const {
       inputFilePath,
